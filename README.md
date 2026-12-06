@@ -1,10 +1,6 @@
-# Detective Games
+# Detective Games — Engineering Reflection
 
-Untapped Talent · Commercial Engineering Case Study
-
-> **Confidentiality**
->
-> This is a commercial engineering case study. The original commercial game source code, artwork, internal content and player data are private.
+During my engineering internship at Untapped Talent, I worked on player-facing features in Trait Detective and Quest Detective. These are commercial games, so their source code remains private. This reflection covers how I connected staff-published research to the lobby, coordinated feedback for Hidden Gem and handled lobby entry as account and membership data loaded.
 
 - [Trait Detective](docs/trait-detective.md) · Lobby research and the Hidden Gem interaction.
 - [Quest Detective](docs/quest-detective.md) · Sign-in and membership checks for the lobby.

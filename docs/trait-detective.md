@@ -1,10 +1,6 @@
 # Trait Detective
 
-Untapped Talent · Commercial Engineering Case Study
-
-> **Confidentiality**
->
-> This is a commercial engineering case study. The original commercial game source code, artwork, internal research and player data are private.
+I worked on Trait Detective during my engineering internship at Untapped Talent. It is a commercial game, so its source code is private. This reflection follows my work on lobby research and the way the board, avatar, overlay and sound respond together to a Hidden Gem discovery.
 
 [Project overview](../README.md) / [Engineering tickets](../TICKETS.md#trait-detective)
 

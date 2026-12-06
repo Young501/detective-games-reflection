@@ -1,10 +1,6 @@
 # Quest Detective
 
-Untapped Talent · Commercial Engineering Case Study
-
-> **Confidentiality**
->
-> This is a commercial engineering case study. The original commercial game source code, internal configuration, routing details and player data are private.
+I worked on Quest Detective during my engineering internship at Untapped Talent. It is a commercial game, so its source code is private. This reflection explains how I handled sign-in and lobby membership when a player opened an invitation directly.
 
 [Project overview](../README.md) / [Engineering tickets](../TICKETS.md#quest-detective)
 
