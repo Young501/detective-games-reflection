@@ -25,12 +25,19 @@ React, React Router, TypeScript, Firebase Authentication and Vite.
 ## System Architecture
 
 ```mermaid
-flowchart LR
-    R[Protected entry] --> A[Authentication state]
-    A --> L[Sign-in for anonymous users]
-    A --> C[Create lobby for authenticated users]
-    A --> M[Membership check for existing lobby] --> P[Player lobby]
+flowchart TD
+    I[Protected entry] --> A{Account resolved?}
+    A -->|Pending| L[Loading]
+    A -->|Signed out| S[Sign in]
+    A -->|Signed in| M{Existing lobby?}
+    M -->|No| C[Create lobby route]
+    M -->|Yes| Q{Membership resolved?}
+    Q -->|Pending| L
+    Q -->|Eligible| P[Render lobby]
+    Q -->|Ineligible| R[Redirect or reject]
 ```
+
+This diagram covers client routing and rendering, not the backend's security guarantees.
 
 ## Engineering Decisions
 
@@ -48,5 +55,6 @@ Merge and rollout are unverified. The evidence covers the client entry points.
 
 ## Reflection
 
-- **Include loading order in invitation checks.** I would open a direct lobby link in a new tab and independently delay Firebase identity and membership data. Eligible players should not be redirected early, and non-members should never see the lobby while either check is pending.
-- **Check access and sign-in separately.** I would cover invalid credentials, return to the requested lobby after sign-in and a successful sign-in without membership. I would also verify the corresponding data-access controls with the backend owner.
+The important distinction is between an unresolved asynchronous result and a resolved rejection. I would make those states explicit in the route contract instead of relying on independent boolean checks whose initial values might be misleading.
+
+I would also keep client entry checks separate from the authoritative data-access boundary. Future integration should agree on membership and permissions with the backend owner, including what happens after membership changes. The direct-link scenario is a useful acceptance case because refresh exposes authentication and membership loading in a way ordinary navigation may not.

@@ -2,6 +2,8 @@
 
 I worked on Trait Detective during my engineering internship at Untapped Talent. It is a commercial game, so its source code is private. This reflection follows my work on lobby research and the way the board, avatar, overlay and sound respond together to a Hidden Gem discovery.
 
+**Related staff application:** [Game Admin](https://github.com/Young501/game-admin-reflection)
+
 [Project overview](../README.md) / [Engineering tickets](../TICKETS.md#trait-detective)
 
 ## Overview
@@ -24,9 +26,16 @@ React, React Router, TypeScript, Firebase and Vite.
 ## System Architecture
 
 ```mermaid
-flowchart LR
-    A[Game Admin] --> P[Published research records] --> L[Trait Detective lobby]
-    E[Game event] --> B[Board state] --> F[Overlay, avatar and sound feedback]
+flowchart TD
+    A[Staff publication] --> P[Published resources]
+    P --> L[Player lobby]
+    L --> C[Selected resource]
+    C --> I[Artwork and link]
+    E[Game discovery event] --> B[Board interaction state]
+    B --> F[Avatar and overlay]
+    B --> S[Sound and visual cues]
+    F --> R[Reset after feedback]
+    S --> R
 ```
 
 ## Engineering Decisions
@@ -45,5 +54,6 @@ Authored changes cover the initial Hidden Gem feature and follow-up feedback. Pr
 
 ## Reflection
 
-- **Verify the carousel through to the link.** With zero, one or several entries, I would check that a stale timer cannot interrupt a manual selection, that image and link follow the active item, and that re-entering the lobby starts only one timer.
-- **Give shared results and temporary feedback their own checks.** I would test consecutive discoveries from different seats, rapid repetition and animation completion. The shared discovery should identify the correct player, while the crown and ripple should appear in the right place and then clear.
+The research carousel is only correct when the displayed item and the destination link stay together. I would make selection the single source of truth and ensure timer changes and manual navigation cannot leave the presentation pointing at different resources.
+
+For Hidden Gem I would distinguish the persistent discovery event from temporary animation feedback. If more game interactions were added, an explicit event lifecycle could make successive discoveries and cleanup easier to reason about. I would evaluate this against the existing approach using rapid repeated events and different player seats, rather than making a larger state abstraction just for its own sake.
